@@ -1,0 +1,44 @@
+{
+  "_note": "Synthetic example payload showing schema output (not a live measurement).",
+  "schema_version": "1.0",
+  "tool": "llm-routing-bench",
+  "tool_version": "1.0.0",
+  "timestamp": "2026-12-22T18:00:00+00:00",
+  "base_url": "https://openrouter.ai/api/v1",
+  "prompts": ["reasoning", "coding"],
+  "runs_per_prompt": 3,
+  "models": [
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "provider_pin": { "only": ["Anthropic"], "allow_fallbacks": false },
+      "summary": {
+        "total_runs": 6,
+        "ok_count": 6,
+        "error_count": 0,
+        "ttfr_reasoning_ms": { "count": 3, "min": 680.0, "p50": 720.0, "mean": 730.0, "p95": 790.0, "max": 790.0, "stddev": 45.46 },
+        "ttft_visible_ms": { "count": 6, "min": 1820.0, "p50": 2450.0, "mean": 2380.0, "p95": 2890.0, "max": 2910.0, "stddev": 380.12 },
+        "thinking_duration_ms": { "count": 3, "min": 1140.0, "p50": 1730.0, "mean": 1650.0, "p95": 2080.0, "max": 2080.0, "stddev": 388.42 },
+        "total_ms": { "count": 6, "min": 4200.0, "p50": 5100.0, "mean": 5150.0, "p95": 6100.0, "max": 6120.0, "stddev": 610.0 },
+        "visible_chars_per_sec": { "count": 6, "min": 480.0, "p50": 540.0, "mean": 538.0, "p95": 595.0, "max": 602.0, "stddev": 40.2 },
+        "tokens_per_sec": { "count": 6, "min": 120.0, "p50": 135.0, "mean": 134.5, "p95": 148.0, "max": 150.5, "stddev": 10.1 }
+      },
+      "runs": []
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "provider_pin": null,
+      "summary": {
+        "total_runs": 6,
+        "ok_count": 6,
+        "error_count": 0,
+        "ttfr_reasoning_ms": { "count": 0, "min": null, "p50": null, "mean": null, "p95": null, "max": null, "stddev": null },
+        "ttft_visible_ms": { "count": 6, "min": 2100.0, "p50": 2650.0, "mean": 2640.0, "p95": 3100.0, "max": 3120.0, "stddev": 310.0 },
+        "thinking_duration_ms": { "count": 0, "min": null, "p50": null, "mean": null, "p95": null, "max": null, "stddev": null },
+        "total_ms": { "count": 6, "min": 3200.0, "p50": 3850.0, "mean": 3910.0, "p95": 4600.0, "max": 4620.0, "stddev": 420.0 },
+        "visible_chars_per_sec": { "count": 6, "min": 790.0, "p50": 860.0, "mean": 855.0, "p95": 920.0, "max": 930.0, "stddev": 45.0 },
+        "tokens_per_sec": { "count": 6, "min": 195.0, "p50": 215.0, "mean": 213.8, "p95": 228.0, "max": 230.0, "stddev": 11.2 }
+      },
+      "runs": []
+    }
+  ]
+}

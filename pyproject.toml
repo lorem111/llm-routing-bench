@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-routing-bench"
+version = "1.0.0"
+description = "Reproducible LLM TTFT & streaming throughput benchmark harness with reasoning-token separation, OpenRouter provider pinning, and modelspeeds.com baseline comparison."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "lorem111" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["llm", "benchmark", "ttft", "reasoning", "openrouter", "streaming", "sse", "modelspeeds"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+  "Topic :: System :: Benchmark",
+]
+
+[project.urls]
+Homepage = "https://modelspeeds.com"
+Repository = "https://github.com/lorem111/llm-routing-bench"
+Issues = "https://github.com/lorem111/llm-routing-bench/issues"
+
+[project.scripts]
+llm-routing-bench = "bench.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["bench*"]

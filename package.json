@@ -1,0 +1,48 @@
+{
+  "name": "llm-routing-bench",
+  "version": "1.0.0",
+  "description": "Reproducible LLM TTFT & streaming throughput benchmark harness with reasoning-token separation, OpenRouter provider pinning, and modelspeeds.com baseline comparison.",
+  "type": "module",
+  "bin": {
+    "llm-routing-bench": "./node/bench.mjs"
+  },
+  "exports": {
+    "./sse": "./node/sse.mjs",
+    "./bench": "./node/bench.mjs"
+  },
+  "files": [
+    "node/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/bench.test.mjs",
+    "bench": "node node/bench.mjs"
+  },
+  "keywords": [
+    "llm",
+    "benchmark",
+    "ttft",
+    "reasoning",
+    "openrouter",
+    "streaming",
+    "sse",
+    "latency",
+    "throughput",
+    "modelspeeds"
+  ],
+  "author": "lorem111",
+  "license": "MIT",
+  "homepage": "https://modelspeeds.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lorem111/llm-routing-bench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lorem111/llm-routing-bench/issues"
+  }
+}

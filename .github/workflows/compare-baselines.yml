@@ -1,0 +1,64 @@
+name: Compare Against modelspeeds.com Baselines
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated OpenRouter model IDs"
+        required: true
+        default: "anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite"
+      prompts:
+        description: "Comma-separated prompts (short,reasoning,coding,json,all)"
+        required: true
+        default: "short,coding"
+      runs:
+        description: "Iterations per prompt"
+        required: true
+        default: "3"
+      provider_only:
+        description: "Optional OpenRouter provider slug(s) to pin (comma-separated)"
+        required: false
+        default: ""
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run benchmark (live API when OPENROUTER_API_KEY secret is configured)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "OPENROUTER_API_KEY secret not set; comparing examples/sample-results.json against live modelspeeds.com baselines."
+            cp examples/sample-results.json results.json
+          else
+            PIN_FLAG=""
+            if [ -n "${{ github.event.inputs.provider_only }}" ]; then
+              PIN_FLAG="--provider-only ${{ github.event.inputs.provider_only }}"
+            fi
+            python3 -m bench.runner \
+              --models ${{ github.event.inputs.models }} \
+              --prompts "${{ github.event.inputs.prompts }}" \
+              --runs "${{ github.event.inputs.runs }}" \
+              $PIN_FLAG \
+              --out results.json
+          fi
+
+      - name: Compare against live modelspeeds.com baselines
+        run: |
+          python3 scripts/compare_modelspeeds.py results.json --write-summary
+
+      - name: Upload benchmark artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-routing-bench-results
+          path: results.json
+          retention-days: 30

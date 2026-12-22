@@ -1,0 +1,6 @@
+{
+  "order": ["Anthropic", "Google", "Amazon Bedrock"],
+  "allow_fallbacks": true,
+  "sort": "latency",
+  "data_collection": "deny"
+}
